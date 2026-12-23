@@ -6,7 +6,7 @@
 
 **目标**：按六份课程 PPT 顺序整理化学化工专业英语复习提纲，覆盖科技英语翻译方法、化学专业词汇与命名、专业文章阅读与翻译、科技论文写作及六个实验，产出 LaTeX PDF 与离线 HTML 两种版本。
 **当前阶段**：已完成并核验交付。
-**下一步**：无进行中任务；后续修订按 README 重新生成 PDF 与 HTML。
+**下一步**：无进行中任务；后续修订按 README 重新生成 PDF 与 HTML 并推送 GitHub。
 
 ### 核心结论（可追溯）
 
@@ -67,3 +67,4 @@
 | 2026-12-23 | 完成 25 个正文源文件：导读、第一编 10 章、第二编 6 个单元、英文摘要、六个实验与附录。 |
 | 2026-12-23 | 生成 144 页 LaTeX PDF（0 错误、0 溢出、0 缺字）与约 20.7 MB 离线 HTML（25 区、694 处 KaTeX 公式、33 幅 SVG、63 个提示框），`check_deliverables.py` 输出 `ALL_CHECKS_PASSED`。 |
 | 2026-12-23 | 完成《化学化工专业英语复习提纲》：按六份 PPT 顺序编写 25 个正文源文件，绘制 33 幅 TikZ 插图，生成 144 页 LaTeX PDF（0 错误、0 溢出、0 缺字）与约 20.7 MB 离线 HTML（25 区、694 处 KaTeX 公式、33 幅 SVG、63 个提示框）；check_deliverables.py 输出 ALL_CHECKS_PASSED。 |
+| 2026-12-23 | 已将项目发布到 GitHub 公开仓库 jqChen1566/chemistry-english-review-notes；上传正文、TikZ 源与成品、构建脚本、KaTeX 配置、文档及根目录 PDF/HTML，排除 source_ppt、source、work、tools/node_modules 与 latex 中间文件。 |
