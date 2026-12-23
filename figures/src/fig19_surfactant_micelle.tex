@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+% 单分子
+\node[rounded corners=2mm,draw=teal!55,fill=teal!4,text width=4.3cm,align=left,inner sep=2mm] at (-5.4,1.55) {\textbf{表面活性剂分子}\\[2pt] \textbf{亲水头}：polar / ionic\\ \textbf{疏水尾}：nonpolar hydrocarbon chain\\[2pt] 整体结构：amphiphilic 两亲性};
+\fill[teal!80] (-6.8,0.15) circle (0.23);
+\node[font=\sffamily\scriptsize,above] at (-6.8,0.42) {hydrophilic};
+\draw[teal!80,line width=1.2pt] (-6.57,0.15) -- (-6.2,0.35) -- (-5.9,0.05) -- (-5.6,0.3) -- (-5.3,0.08) -- (-5.0,0.28) -- (-4.75,0.1);
+\node[font=\sffamily\scriptsize,below] at (-5.35,-0.2) {hydrophobic};
+% 胶束
+\node[rounded corners=2mm,draw=purple!55,fill=purple!4,text width=4.3cm,align=left,inner sep=2mm] at (0,1.55) {\textbf{浓度达到 CMC}\\[2pt] 单体开始聚集形成胶束（micelle）\\ 亲水头朝向水相，疏水尾向内聚集\\ 增溶、乳化、起泡能力突变};
+\foreach \a in {0,45,...,315}{
+  \coordinate (h\a) at ({22.5+\a}:0.72);
+  \fill[teal!80] (h\a) circle (0.13);
+  \draw[teal!80,line width=0.8pt] (h\a) -- ($(h\a)!0.65!(0,0)$);
+}
+\node[font=\sffamily\scriptsize] at (0,0) {micelle};
+% 曲线
+\begin{axis}[width=4.7cm,height=4.3cm,at={(7.4cm,0.66cm)},xlabel={$c$},ylabel={$\kappa$},
+  xmin=0,xmax=1.2,ymin=0,ymax=2.4,title={电导率-浓度曲线},title style={font=\sffamily\small},
+  xtick=\empty,ytick=\empty]
+\addplot[blue,line width=1.2pt,domain=0:0.6,samples=2]{1.8*x};
+\addplot[purple,line width=1.2pt,domain=0.6:1.15,samples=2]{0.55+0.65*(x-0.6)};
+\draw[dashed,red!70] (axis cs:0.6,0) -- (axis cs:0.6,1.08);
+\node[font=\sffamily\scriptsize,text=red!75,anchor=west] at (axis cs:0.64,0.25) {CMC};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:0.05,1.85) {斜率较大};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:0.72,0.55) {斜率变小};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=14.0cm,align=center,inner sep=2.0mm,font=\sffamily\footnotesize] at (0,-1.55) {\textbf{CMC（critical micelle concentration，临界胶束浓度）}：表面活性剂在溶液中开始大量形成胶束的特征浓度。达到 CMC 后，表面张力、电导率、渗透压、浊度等物理化学性质随浓度的变化出现转折。};
+\node[rounded corners=2mm,draw=amber!45,fill=amber!5,text width=14.0cm,align=left,inner sep=2.0mm,font=\sffamily\footnotesize] at (0,-2.75) {\textbf{分类}：anionic 阴离子型（烷基硫酸盐、磺酸盐）；cationic 阳离子型（季铵盐）；nonionic 非离子型（聚氧乙烯醚、失水山梨醇酯）；amphoteric 两性型。\\[1pt] \textbf{功能}：wetting 润湿；emulsifying 乳化；dispersing 分散；foaming 起泡；solubilizing 增溶。};
+\end{tikzpicture}

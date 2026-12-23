@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  g/.style={rounded corners=1.8mm,draw=#1!70,fill=#1!8,line width=0.8pt,align=center,minimum width=2.05cm,minimum height=1.35cm,inner sep=1.6mm},
+  note/.style={rounded corners=1.8mm,draw=#1!50,fill=#1!4,line width=0.6pt,align=left,text width=4.2cm,inner sep=2mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[g=teal] (alkane) at (-6.25,2.7) {\textbf{烷烃}\\ alkane\\ -ane\\ CH$_4$ methane};
+\node[g=teal] (alkene) at (-3.55,2.7) {\textbf{烯烃}\\ alkene\\ -ene\\ C$_2$H$_4$ ethene};
+\node[g=blue] (alc) at (-0.8,2.7) {\textbf{醇}\\ alcohol\\ -ol\\ C$_2$H$_5$OH ethanol};
+\node[g=blue] (ald) at (1.95,2.7) {\textbf{醛}\\ aldehyde\\ -al\\ CH$_3$CHO ethanal};
+\node[g=amber] (acid) at (4.55,2.7) {\textbf{羧酸}\\ carboxylic acid\\ -oic acid\\ CH$_3$COOH};
+\node[g=amber] (ester) at (7.0,2.7) {\textbf{酯}\\ ester\\ -oate/-ate\\ CH$_3$COOCH$_3$};
+\foreach \u/\v in {alkane/alkene,alkene/alc,alc/ald,ald/acid,acid/ester}{\draw[->,thick,black!45] (\u) -- (\v);}
+\node[font=\sffamily\scriptsize,align=center] at (-4.9,3.55) {加氢 / 脱氢};
+\node[font=\sffamily\scriptsize,align=center] at (-2.15,3.55) {水合};
+\node[font=\sffamily\scriptsize,align=center] at (0.55,3.55) {氧化};
+\node[font=\sffamily\scriptsize,align=center] at (3.25,3.55) {氧化};
+\node[font=\sffamily\scriptsize,align=center] at (5.75,3.55) {酯化};
+\node[g=purple] (ketone) at (0.55,0.25) {\textbf{酮}\\ ketone\\ -one\\ CH$_3$COCH$_3$};
+\node[g=purple] (benzene) at (4.2,0.25) {\textbf{芳烃}\\ arene\\ benzene\\ C$_6$H$_6$};
+\node[g=teal] (poly) at (-3.7,0.25) {\textbf{高分子}\\ polymer\\ addition / condensation};
+\draw[->,thick,blue!60,dashed] (alc.south) .. controls (-0.3,1.1) and (0.2,1.2) .. (ketone.north);
+\node[font=\sffamily\scriptsize,align=center] at (-0.8,1.0) {仲醇氧化};
+\draw[->,thick,purple!60,dashed] (alkene.south) .. controls (-3.6,0.9) and (-4.3,0.8) .. (poly.north);
+\node[font=\sffamily\scriptsize,align=center] at (-4.3,1.0) {加成聚合};
+\draw[->,thick,purple!60,dashed] (acid.south) .. controls (4.4,1.0) and (4.3,0.9) .. (benzene.north);
+\node[note=teal] at (-4.6,-1.75) {\textbf{命名线索}\\[1pt] 先判断主官能团，再确定碳链长度与取代基位置；IUPAC 名称按“位次-取代基-主链-官能团”顺序组合。};
+\node[note=blue] at (0.5,-1.75) {\textbf{常见词尾}\\ -ane 烷；-ene 烯；-yne 炔\\ -ol 醇；-al 醛；-one 酮\\ -oic acid 羧酸；-oate 酯\\ -amine 胺；-amide 酰胺};
+\node[note=amber] at (5.65,-1.75) {\textbf{读句提示}\\[1pt] \textit{Esters are reduced by lithium tetrahydridoaluminate to primary alcohols.}\\ 酯被氢化铝锂还原为相应羧酸的伯醇。};
+\end{tikzpicture}

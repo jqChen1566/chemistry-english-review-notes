@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  n/.style={circle,draw=#1!75,fill=#1!8,line width=0.9pt,text width=2.0cm,align=center,minimum size=2.25cm,inner sep=1.5mm},
+  lab/.style={font=\sffamily\scriptsize,align=center,text=black!65,inner sep=1pt}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[n=teal] (n) at (-4.8,0) {\textbf{名词}\\ noun};
+\node[n=blue] (v) at (0,2.6) {\textbf{动词}\\ verb};
+\node[n=purple] (adj) at (4.8,0) {\textbf{形容词}\\ adjective};
+\node[n=amber] (adv) at (2.3,-2.8) {\textbf{副词}\\ adverb};
+\node[n=red] (prep) at (-2.3,-2.8) {\textbf{介词}\\ preposition};
+\draw[->,thick,teal!80] (n) -- node[lab,above left]{n.$\rightarrow$v.\\ operate, calculator} (v);
+\draw[->,thick,blue!80] (v) -- node[lab,above right]{v.$\rightarrow$n.\\ react $\rightarrow$ reaction} (adj);
+\draw[->,thick,purple!80] (adj) -- node[lab,right]{adj.$\rightarrow$adv.\\ continuous $\rightarrow$ 不断地} (adv);
+\draw[->,thick,amber!80] (adv) -- node[lab,below left]{adv.$\rightarrow$adj./n./v.\\ uniformly thin} (n);
+\draw[->,thick,red!80] (n) -- node[lab,below left]{n.$\rightarrow$adj.\\ of prime importance} (prep);
+\draw[->,thick,red!80] (prep) -- node[lab,below right]{prep.$\rightarrow$v.\\ by, with, into} (v);
+\draw[->,thick,teal!60,dashed] (adj) -- node[lab,above left]{adj.$\rightarrow$n./v.\\ inert $\rightarrow$ 惰性} (n);
+\draw[->,thick,blue!60,dashed] (v) -- node[lab,above]{adj.$\rightarrow$v.\\ confident $\rightarrow$ 深信} (adj);
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.4cm,align=center,inner sep=2.2mm] at (0,-4.55) {\textbf{判断依据}：英语原词的词性可以改变，译入汉语后必须承担与原文相当的语义功能；先看该词在句中的成分，再选择最自然的汉语表达。};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  p/.style={rounded corners=2mm,draw=#1!65,fill=#1!5,line width=0.7pt,align=left,text width=5.95cm,inner sep=2.3mm},
+  hd/.style={rounded corners=1.4mm,fill=#1,text=white,font=\sffamily\bfseries,align=center,inner sep=1.4mm,minimum width=5.95cm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[rounded corners=2.5mm,fill=teal,text=white,font=\sffamily\bfseries,align=center,inner sep=2.5mm,text width=12.6cm] (root) at (0,3.8) {遇到被动语态：先判断主语是动作对象、结果还是事实，再选择汉语表达方式};
+\node[hd=teal] at (-3.3,2.55) {保留被动或使用被动标记};
+\node[p=teal,minimum height=2.25cm] (a) at (-3.3,0.95) {加“被、由、受、得到、加以、予以”\\[1pt] \textit{Heat is regarded as a form of energy.}\\ 热被看作是一种能量形式。\\[1pt] \textit{Considerable use is made of these data.}\\ 这些数据得到了充分利用。};
+\node[hd=blue] at (3.3,2.55) {转为汉语主动句};
+\node[p=blue,minimum height=2.25cm] (b) at (3.3,0.95) {无主语句：“对……进行……”\\ 泛指主语：“人们、我们、大家、有人”\\ 动作执行者作主语：\\ \textit{The molecules are held together by attractive forces.}\\ 引力把分子聚集在一起。};
+\node[hd=purple] at (-3.3,-1.65) {主动形式表达被动意义};
+\node[p=purple,minimum height=2.3cm] (c) at (-3.3,-3.2) {\textit{The new laboratory is building.}\\ 新实验室正在建设中。\\ \textit{The problem is worth studying.}\\ 这个问题值得研究。\\ \textit{Our workshop is under construction.}\\ 我们的车间正在建设中。};
+\node[hd=amber] at (3.3,-1.65) {固定句型与 as 结构};
+\node[p=amber,minimum height=2.3cm] (d) at (3.3,-3.2) {\textit{It can be seen that...} 可见……\\ \textit{It is reported that...} 据报道……\\ \textit{be known as...} 被称为……\\ \textit{be regarded as...} 被认为是……\\ \textit{be classified as...} 被归类为……};
+\draw[->,thick,teal!70] (root.south) -- ++(0,-0.25) -| (a.north);
+\draw[->,thick,blue!70] (root.south) -- ++(0,-0.25) -| (b.north);
+\draw[->,thick,purple!70] (root.south) -- ++(0,-0.25) -| (c.north);
+\draw[->,thick,amber!70] (root.south) -- ++(0,-0.25) -| (d.north);
+\end{tikzpicture}

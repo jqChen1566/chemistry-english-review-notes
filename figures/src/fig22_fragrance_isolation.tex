@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  s/.style={rounded corners=1.8mm,draw=#1!60,fill=#1!6,line width=0.7pt,align=center,text width=2.2cm,minimum height=1.15cm,inner sep=1.5mm},
+  arr/.style={->,thick,black!40}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[s=teal] (a) at (-5.85,2.3) {植物原料\\ plant material\\ 花瓣、果皮、树脂};
+\node[s=teal] (b) at (-3.25,2.3) {水蒸气蒸馏\\ steam distillation\\ still};
+\node[s=teal] (c) at (-0.65,2.3) {冷凝\\ condensation\\ 油水混合蒸气};
+\node[s=teal] (d) at (1.95,2.3) {油水分离\\ separation\\ 精油 / 水相};
+\node[s=teal] (e) at (4.55,2.3) {精油\\ essential oil\\ 挥发、芳香};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arr] (\u) -- (\v);}
+\node[s=blue] (f) at (-5.85,-0.1) {溶剂萃取\\ solvent extraction};
+\node[s=blue] (g) at (-3.25,-0.1) {浓缩\\ concentration};
+\node[s=blue] (h) at (-0.65,-0.1) {蒸馏 / 精馏\\ distillation / rectification};
+\node[s=blue] (i) at (1.95,-0.1) {精制香料\\ purified fragrance};
+\draw[arr] (f) -- (g); \draw[arr] (g) -- (h); \draw[arr] (h) -- (i);
+\node[rounded corners=2mm,draw=purple!55,fill=purple!5,text width=6.4cm,align=left,inner sep=2.2mm] at (-3.15,-1.95) {\textbf{分离方法选择}\\[2pt] 水蒸气蒸馏：适合挥发性、水不溶或微溶的芳香油；\\ 有机溶剂萃取：适合热敏或低挥发性成分；\\ 减压蒸馏：降低沸点，减少热分解；\\ 精馏：利用沸点差分离同系物与杂质。};
+\node[rounded corners=2mm,draw=amber!55,fill=amber!5,text width=6.5cm,align=left,inner sep=2.2mm] at (3.55,-1.95) {\textbf{柠檬醛纯化（Lesson 41）}\\[2pt] citral + NaHSO$_3$ $\rightarrow$ 亚硫酸氢盐加成物（结晶）\\ 加成物水解 $\rightarrow$ 纯 citral\\[2pt] 关键词：sulfite addition product, hydrolyze, rectification, crystalline, sodium bisulfite。};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.4cm,align=center,inner sep=1.8mm,font=\sffamily\footnotesize] at (0,-3.6) {\textbf{质量控制}：控制温度、避免氧化与水解；检测折光率、相对密度、香气与色谱纯度。};
+\end{tikzpicture}

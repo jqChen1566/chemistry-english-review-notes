@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  c/.style={rounded corners=2mm,draw=#1!70,fill=#1!7,line width=0.7pt,align=center,text width=3.45cm,minimum height=1.25cm,inner sep=1.8mm},
+  root/.style={rounded corners=3mm,fill=teal,text=white,font=\sffamily\bfseries,align=center,text width=3.2cm,inner sep=2.5mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\definecolor{gray}{HTML}{4B5563}
+\node[root] (r) at (0,0) {科技英语构词法\\[2pt] \footnotesize 化学词汇的主要来源};
+\node[c=teal] (c1) at (-5.0,2.45) {\textbf{转化法}\\ water $n.$ 水 $\rightarrow$ water $v.$ 浇水};
+\node[c=blue] (c2) at (-1.7,2.45) {\textbf{派生法}\\ 加前缀、后缀：bio- + chemistry};
+\node[c=purple] (c3) at (1.7,2.45) {\textbf{合成法}\\ acid ionization constant};
+\node[c=amber] (c4) at (5.0,2.45) {\textbf{压缩法}\\ NMR, HPLC, SEM, rpm};
+\node[c=red] (c5) at (-5.0,-2.15) {\textbf{混成法}\\ smog = smoke + fog};
+\node[c=gray] (c6) at (-1.7,-2.15) {\textbf{符号法}\\ \& = and,\ \# = number};
+\node[c=teal] (c7) at (1.7,-2.15) {\textbf{字母象形法}\\ U-pipe, X-ray, V-belt};
+\node[c=blue] (c8) at (5.0,-2.15) {\textbf{结合语境猜词}\\ 词根 + 词缀 + 上下文};
+\foreach \x in {c1,c2,c3,c4,c5,c6,c7,c8}{\draw[->,thick,black!35] (r) -- (\x);}
+\end{tikzpicture}

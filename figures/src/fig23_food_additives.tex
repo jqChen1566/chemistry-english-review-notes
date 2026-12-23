@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  n/.style={rounded corners=2mm,draw=#1!65,fill=#1!7,line width=0.7pt,align=center,text width=3.0cm,minimum height=1.35cm,inner sep=1.6mm},
+  c/.style={rounded corners=3mm,fill=teal,text=white,font=\sffamily\bfseries,align=center,text width=2.6cm,inner sep=2.6mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[c] (mid) at (0,0) {食品添加剂\\ Food additives};
+\node[n=teal] (n1) at (-4.6,2.35) {\textbf{防腐剂 preservatives}\\ benzoic acid, biphenyl\\ sulfite, sodium nitrate};
+\node[n=blue] (n2) at (0,2.75) {\textbf{抗氧化剂 antioxidants}\\ vitamin C, vitamin E\\ prevent oxidation};
+\node[n=purple] (n3) at (4.6,2.35) {\textbf{乳化剂 / 稳定剂}\\ emulsifier, stabilizer\\ thickener, gelling agent};
+\node[n=amber] (n4) at (-4.6,-2.35) {\textbf{甜味剂 sweeteners}\\ sucrose, glucose\\ saccharin, polyol};
+\node[n=purple] (n5) at (0,-2.75) {\textbf{着色剂 colourants}\\ dyestuff, pigment\\ improve appearance};
+\node[n=red] (n6) at (4.6,-2.35) {\textbf{营养强化剂}\\ vitamins, minerals\\ dietary supplements};
+\foreach \x in {n1,n2,n3,n4,n5,n6}{\draw[thick,black!28] (mid) -- (\x);}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=4.2cm,align=left,inner sep=2mm,font=\sffamily\footnotesize] at (-9.0,0.0) {\textbf{协同作用 synergism}\\ 多种添加剂联合作用的效果大于按各组分性质分别预期之和。};
+\node[rounded corners=2mm,draw=amber!50,fill=amber!5,text width=4.2cm,align=left,inner sep=2mm,font=\sffamily\footnotesize] at (9.0,0.0) {\textbf{使用原则}\\ 在最小用量下达到预期功能；符合限量标准；不掩盖食品腐败变质；标签如实标明。};
+\end{tikzpicture}

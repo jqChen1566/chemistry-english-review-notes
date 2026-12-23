@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\def\w{0.42}
+% s block: columns 1-2, rows 1-7
+\fill[teal!18] ({0*\w},{0*\w}) rectangle ({2*\w},{-7*\w});
+% d block: columns 3-12, rows 4-7
+\fill[blue!16] ({2*\w},{-3*\w}) rectangle ({12*\w},{-7*\w});
+% p block: columns 13-18, rows 1-6
+\fill[purple!16] ({12*\w},{0*\w}) rectangle ({18*\w},{-6*\w});
+% f block: two rows below
+\fill[amber!22] ({2*\w},{-7.35*\w}) rectangle ({16*\w},{-8.1*\w});
+\draw[step=\w,black!28,thin] (0,0) grid ({18*\w},{-7*\w});
+\node[font=\sffamily\bfseries\scriptsize] at ({1*\w},{-0.5*\w}) {H};
+\node[font=\sffamily\bfseries\scriptsize] at ({0.65*\w},{-1.5*\w}) {Li};
+\node[font=\sffamily\bfseries\scriptsize] at ({0.65*\w},{-2.5*\w}) {Na};
+\node[font=\sffamily\bfseries\scriptsize] at ({0.65*\w},{-3.5*\w}) {K};
+\node[font=\sffamily\bfseries\scriptsize] at ({17.5*\w},{-0.5*\w}) {He};
+\node[font=\sffamily\bfseries\scriptsize] at ({17.25*\w},{-1.5*\w}) {F};
+\node[font=\sffamily\bfseries\scriptsize] at ({17.25*\w},{-2.5*\w}) {Cl};
+\node[font=\sffamily\bfseries\scriptsize] at ({17.25*\w},{-3.5*\w}) {Br};
+\node[rounded corners=1mm,fill=teal!25,draw=teal!55,align=center,inner sep=2mm,font=\sffamily\scriptsize] at ({1.0*\w},{-8.55*\w}) {s 区};
+\node[rounded corners=1mm,fill=blue!22,draw=blue!55,align=center,inner sep=2mm,font=\sffamily\scriptsize] at ({7.0*\w},{-8.55*\w}) {d 区（过渡元素）};
+\node[rounded corners=1mm,fill=purple!22,draw=purple!55,align=center,inner sep=2mm,font=\sffamily\scriptsize] at ({15.0*\w},{-8.55*\w}) {p 区};
+\node[rounded corners=1mm,fill=amber!30,draw=amber!60,align=center,inner sep=2mm,font=\sffamily\scriptsize] at ({9.0*\w},{-8.55*\w}) {f 区（镧系、锕系）};
+\node[font=\sffamily\scriptsize,align=center] at ({9*\w},{0.48*\w}) {同周期从左到右：半径 $\downarrow$，第一电离能 $\uparrow$，电负性 $\uparrow$，非金属性 $\uparrow$};
+\node[font=\sffamily\scriptsize,align=center] at ({9*\w},{-7.0*\w}) {同主族从上到下：半径 $\uparrow$，第一电离能 $\downarrow$，金属性 $\uparrow$};
+\node[rounded corners=1.8mm,draw=black!20,fill=white,line width=0.6pt,align=left,text width=4.7cm,inner sep=2.2mm] at (10.05,2.15) {\textbf{关键词}\\[2pt] alkali metal 碱金属\\ alkaline earth metal 碱土金属\\ transition element 过渡元素\\ halogen 卤素\\ noble gas 稀有气体\\ electronegativity 电负性\\ ionization energy 电离能};
+\node[rounded corners=1.8mm,draw=black!20,fill=white,line width=0.6pt,align=left,text width=4.7cm,inner sep=2.2mm] at (10.05,-0.35) {\textbf{阅读要点}\\[2pt] \textit{The most electropositive elements are found in the lower left of the periodic table.}\\[2pt] 电正性最强的元素位于周期表左下方。\\[2pt] d 区中部过渡元素（Cr、Mn、Fe、Co、Ni）的碱性规律存在例外。};
+\node[rounded corners=1.8mm,draw=black!20,fill=white,line width=0.6pt,align=left,text width=4.7cm,inner sep=2.2mm] at (10.05,-3.15) {\textbf{常见词尾}\\[2pt] -ide：二元化合物 / 酰胺\\ -ate：含氧酸盐 / 酯\\ -ous：低价；-ic：高价\\[2pt] base / basic；alkali / alkaline\\ 碱 / 碱性的；碱金属 / 碱性的};
+\end{tikzpicture}

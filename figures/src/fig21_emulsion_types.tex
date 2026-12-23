@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  note/.style={rounded corners=2mm,draw=#1!55,fill=#1!5,line width=0.7pt,align=left,text width=5.9cm,inner sep=2.2mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+% beaker 1 O/W
+\draw[rounded corners=2mm,draw=black!35,fill=blue!6,line width=0.9pt] (-5.6,0.2) rectangle (-3.5,3.2);
+\fill[blue!14] (-5.55,0.25) rectangle (-3.55,3.1);
+\foreach \x/\y/\r in {-5.1/2.45/0.34,-4.55/1.85/0.28,-4.05/2.55/0.38,-4.75/1.15/0.32,-5.15/1.55/0.22,-3.95/1.45/0.25}{
+  \fill[amber!70] (\x,\y) circle (\r);
+  \draw[amber!70,line width=0.8pt] (\x,\y) -- (\x+0.13,\y+0.08);}
+\node[font=\sffamily\scriptsize,align=center] at (-4.55,3.45) {\textbf{水包油 O/W}\\ oil droplets in water};
+\node[font=\sffamily\scriptsize,align=center] at (-4.55,-0.15) {水为连续相\\ oil dispersed in water};
+% beaker 2 W/O
+\draw[rounded corners=2mm,draw=black!35,fill=amber!10,line width=0.9pt] (-1.75,0.2) rectangle (0.35,3.2);
+\fill[amber!18] (-1.7,0.25) rectangle (0.3,3.1);
+\foreach \x/\y/\r in {-1.25/2.45/0.34,-0.7/1.85/0.28,-0.2/2.55/0.38,-0.9/1.15/0.32,-1.25/1.55/0.22,-0.1/1.45/0.25}{
+  \fill[white!88!blue] (\x,\y) circle (\r);
+  \draw[blue!55,line width=0.8pt] (\x,\y) -- (\x+0.13,\y+0.08);}
+\node[font=\sffamily\scriptsize,align=center] at (-0.7,3.45) {\textbf{油包水 W/O}\\ water droplets in oil};
+\node[font=\sffamily\scriptsize,align=center] at (-0.7,-0.15) {油为连续相\\ water dispersed in oil};
+% orientation inset
+\node[rounded corners=2mm,draw=purple!55,fill=purple!5,text width=6.4cm,align=left,inner sep=2mm] at (5.1,2.75) {\textbf{乳化剂在界面上的取向}\\[2pt] 亲水头插入水相，疏水尾伸入油相；\\ 降低界面张力，并在液滴表面形成保护层。\\[2pt] \textbf{相关词}\\ continuous phase 连续相；dispersed phase 分散相；emulsion 乳状液；emulsifier 乳化剂；coalescence 聚结；creaming 分层；breaking 破乳。};
+\node[note=amber] at (5.1,0.55) {\textbf{热力学稳定性}\\ 乳状液属于热力学不稳定体系，分散相有自发聚结的趋势；乳化剂提供动力学稳定。\\[2pt] \textit{The suspended phases will coalesce if permitted to remain quiescent for a prolonged period.}\\ 若长时间静置，分散相会发生聚结。};
+\node[note=teal] at (5.1,-2.1) {\textbf{化妆品与日化常见应用}\\ 面霜、乳液、彩妆与防晒霜通常依赖 O/W 或 W/O 体系；配方中同时加入润肤剂、保湿剂、增稠剂、防腐剂与香精。};
+\end{tikzpicture}

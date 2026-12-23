@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  box/.style={rounded corners=2mm,draw=#1!60,fill=#1!5,line width=0.7pt,align=left,text width=4.15cm,minimum height=3.4cm,inner sep=2.2mm},
+  hd/.style={rounded corners=1.4mm,fill=#1,text=white,font=\sffamily\bfseries,align=center,inner sep=1.4mm,minimum width=4.15cm},
+  arr/.style={->,thick,black!40}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[hd=teal] at (-4.6,3.05) {① 硬水与助洗剂};
+\node[box=teal] at (-4.6,1.15) {\textbf{问题}\\ Ca$^{2+}$、Mg$^{2+}$ 与表面活性剂结合，降低去污力。\\[2pt] \textbf{助洗剂 builder 的两条路线}\\ \textbf{螯合 sequestration}：形成可溶性配合物\\ \textbf{沉淀 precipitation}：形成不溶性沉淀\\[2pt] \textbf{常用词}\\ complexing agent 配位剂\\ sequestrant 螯合剂\\ silicate 硅酸盐\\ eutrophication 富营养化};
+\node[hd=blue] at (0,3.05) {② 表面活性剂去污};
+\node[box=blue] at (0,1.15) {\textbf{顺序}\\ 润湿 fiber $\rightarrow$ 乳化 oily soil\\ $\rightarrow$ 形成胶束分散 $\rightarrow$ 冲洗去除\\[2pt] \textbf{关键作用}\\ 降低表面张力与界面张力；\\ 防止污垢再沉积\\（anti-redeposition）。\\[2pt] \textbf{常见词}\\ surfactant, emulsifier, micelle, wetting, dispersion, soil, fabric};
+\node[hd=purple] at (4.6,3.05) {③ 漂白与荧光增白};
+\node[box=purple] at (4.6,1.15) {\textbf{漂白 bleaching}\\ 吸收减少、可见光发射增加，使物体趋向脱色。\\[2pt] \textbf{荧光增白剂 FWA}\\ 吸收紫外光，发射蓝紫可见光，掩盖黄光。\\[2pt] \textbf{注意}\\ FWA 在纤维上过度附聚会使吸收边移入可见区，反而改变白度。};
+\draw[arr] (-2.45,1.15) -- (-2.15,1.15);
+\draw[arr] (2.15,1.15) -- (2.45,1.15);
+\node[rounded corners=2mm,draw=amber!55,fill=amber!5,text width=13.6cm,align=center,inner sep=2mm,font=\sffamily\footnotesize] at (0,-1.35) {\textbf{配方逻辑}：表面活性剂负责润湿、乳化和分散；助洗剂负责软化硬水、提供碱性缓冲并防止再沉积；漂白剂与酶制剂针对特定污渍；荧光增白剂改善外观。};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.6cm,align=center,inner sep=1.8mm,font=\sffamily\footnotesize] at (0,-2.35) {\textit{These are eliminated by builders in a soluble form by sequestration or in an insoluble form by precipitation.}\\ 这些金属离子可由助洗剂通过螯合作用以可溶形式除去，或通过沉淀作用以不溶形式除去。};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{purple}{HTML}{6D28D9}
+% 试管与毛细管
+\draw[rounded corners=3mm,draw=black!55,fill=white,line width=0.9pt] (-5.9,0.4) rectangle (-3.9,3.95);
+\fill[blue!12] (-5.85,0.45) rectangle (-3.95,2.55);
+\draw[line width=0.9pt,black!55] (-4.9,4.55) -- (-4.9,2.75);
+\draw[line width=0.9pt,black!55,fill=white] (-5.05,2.75) rectangle (-4.75,3.2);
+\node[font=\sffamily\scriptsize,align=center] at (-4.9,1.25) {待测液\\ water / ethanol solution};
+\node[font=\sffamily\scriptsize,align=center,fill=white,inner sep=1pt] at (-4.9,3.55) {毛细管\\ capillary};
+\node[font=\sffamily\scriptsize,anchor=west] at (-5.9,4.75) {试管与毛细管口刚刚接触液面};
+% 气路与压力计
+\draw[line width=1.1pt,black!55] (-4.9,4.55) .. controls (-4.9,5.3) and (-3.3,5.2) .. (-3.3,4.2) -- (-3.3,3.3);
+\draw[rounded corners=1.5mm,draw=black!55,fill=teal!6,line width=0.9pt] (-3.8,2.2) rectangle (-2.6,3.3);
+\node[font=\sffamily\scriptsize,align=center] at (-3.2,2.75) {数字压力计\\ manometer};
+\draw[line width=1.0pt,black!55] (-3.2,2.2) -- (-3.2,1.55) -- (-2.2,1.55);
+\draw[line width=1.0pt,black!55] (-1.8,1.55) -- (-0.9,1.55);
+\draw[rounded corners=1.5mm,draw=amber!65,fill=amber!10,line width=0.9pt] (-2.2,1.2) rectangle (-1.8,1.9);
+\node[font=\sffamily\scriptsize,align=center] at (-0.2,1.55) {活塞/抽气球\\ piston / suction bulb};
+\draw[->,thick,teal!80] (-2.35,2.25) -- (-1.65,2.25);
+\node[font=\sffamily\scriptsize,align=center,text=teal!80] at (-3.2,1.25) {缓慢放气\\ 8--12 个气泡/分钟};
+% 公式与流程
+\node[rounded corners=2mm,draw=blue!55,fill=blue!5,text width=6.2cm,align=left,inner sep=2.2mm] at (3.75,3.55) {\textbf{最大气泡压力法}\\[2pt] 气泡刚形成时附加压力最大：\\[2pt] $\Delta P_{\max}=\dfrac{2\sigma}{r}$\\[2pt] 同一毛细管中 $r$ 近似相同，以已知表面张力的水标定：\\[2pt] $\sigma=\sigma_0\,\dfrac{\Delta P_{\max}}{\Delta P_0}$};
+\node[rounded corners=2mm,draw=purple!55,fill=purple!5,text width=6.2cm,align=left,inner sep=2.2mm] at (3.75,0.95) {\textbf{操作顺序}\\[1pt] 1. 安装装置，检查气密性\\ 2. 水：测 $\Delta P_{\max}$ 三次，取平均\\ 3. 乙醇溶液：由低浓度到高浓度，每个浓度三次\\ 4. 每次换液前润洗试管与毛细管\\ 5. 作出 $\sigma$--$c$ 曲线，求切线斜率};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=6.2cm,align=left,inner sep=2.0mm,font=\sffamily\footnotesize] at (3.75,-1.15) {\textbf{易错点}\\ 气泡释放过快会使读数偏高或波动；毛细管口未恰好接触液面会改变 $r$；换液不润洗会造成浓度误差；温度波动会影响表面张力。};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.6cm,align=center,inner sep=1.8mm,font=\sffamily\footnotesize] at (0,-2.45) {\textbf{仪器与试剂}：precision digital manometer；surface tension combination device；capillary tube；beaker；suction bulb；dropper；ethanol (AR)；5\%、15\%、25\%、35\%、45\% 乙醇溶液（容量法配制）。};
+\end{tikzpicture}

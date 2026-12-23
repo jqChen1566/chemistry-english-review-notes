@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  blk/.style={rounded corners=1.8mm,draw=#1!65,fill=#1!7,line width=0.8pt,align=center,text width=2.3cm,minimum height=1.0cm,inner sep=1.6mm},
+  arr/.style={->,thick,black!45}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[blk=teal] (set) at (-5.6,3.1) {设定温度\\ set point};
+\node[blk=blue] (relay) at (-2.75,3.1) {温控器 / 继电器\\ controller};
+\node[blk=amber] (heater) at (-2.75,1.45) {加热器\\ heater};
+\node[blk=purple] (bath) at (0.55,1.45) {水浴 + 搅拌\\ water bath};
+\node[blk=teal] (thermo) at (0.55,3.1) {温度计\\ thermometer};
+\draw[arr] (set) -- (relay);
+\draw[arr] (relay) -- node[right,font=\sffamily\scriptsize]{加热} (heater);
+\draw[arr] (heater) -- (bath);
+\draw[arr] (bath) -- node[left,font=\sffamily\scriptsize]{感温} (thermo);
+\draw[arr] (thermo) -- node[above,font=\sffamily\scriptsize]{反馈} (relay);
+\node[font=\sffamily\scriptsize,align=center,text=black!65] at (-2.75,3.75) {温度低于设定值：接通加热\\ 达到设定值：停止加热};
+\begin{axis}[width=6.7cm,height=4.6cm,at={(4.1cm,0.55cm)},xlabel={时间 $t$ / min},ylabel={温度 $T$ / $^\circ$C},
+  xmin=0,xmax=10,ymin=39.0,ymax=41.3,xtick={0,2,4,6,8,10},ytick={39.5,40,40.5,41},
+  title={恒温水浴温度--时间曲线},title style={font=\sffamily\small},grid=major,grid style={black!8}]
+\addplot[teal,line width=1.2pt,domain=0:10,samples=100]{40.45+0.38*sin(deg(2*pi*x/2.0))};
+\draw[dashed,red!65] (axis cs:0,40.45) -- (axis cs:10,40.45);
+\node[font=\sffamily\scriptsize,text=red!75,anchor=west] at (axis cs:4.2,40.62) {$T_1$ 最高温度};
+\node[font=\sffamily\scriptsize,text=blue!75,anchor=west] at (axis cs:4.2,39.62) {$T_2$ 最低温度};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.6cm,align=left,inner sep=2.1mm,font=\sffamily\footnotesize] at (0,-0.65) {\textbf{灵敏度}：$S=\dfrac{T_1-T_2}{2}$，其中 $T_1$、$T_2$ 分别为温度波动曲线的最高与最低温度；$S$ 越小，恒温性能越好。\\[2pt] \textbf{原理}：热扩散使水浴温度下降 $\rightarrow$ 继电器接通加热器 $\rightarrow$ 达到设定温度后自动停止；温度因此在设定值附近周期性波动。\\[2pt] \textbf{步骤要点}：蒸馏水装浴；设定 40 $^\circ$C（高于室温约 5 $^\circ$C）；先“强”加热至低于设定值约 2 $^\circ$C，再切“弱”档；稳定后每分钟记录一次，共 40 组；先关搅拌，再关加热，最后断电。};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\begin{axis}[width=4.4cm,height=4.0cm,at={(0cm,2.25cm)},xlabel={$c$},ylabel={$\sigma$},
+  xmin=0,xmax=1.1,ymin=0,ymax=7.6,xtick=\empty,ytick=\empty,title={$\sigma$--$c$ 曲线},title style={font=\sffamily\small}]
+\addplot[teal,line width=1.2pt,domain=0:1.05,samples=50]{7.0-2.0*x-1.2*x^2};
+\draw[dashed,teal!65] (axis cs:0.48,0) -- (axis cs:0.48,5.8);
+\addplot[red,line width=1.0pt,domain=0.12:0.86,samples=2]{6.65-3.45*x};
+\fill[teal!80] (axis cs:0.48,5.0) circle (1.8pt);
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:0.3,1.0) {切线斜率\\ $d\sigma/dc$};
+\end{axis}
+\begin{axis}[width=4.4cm,height=4.0cm,at={(5.0cm,2.25cm)},xlabel={$c$},ylabel={$\Gamma$},
+  xmin=0,xmax=1.1,ymin=0,ymax=2.4,xtick=\empty,ytick=\empty,title={$\Gamma$--$c$ 曲线},title style={font=\sffamily\small}]
+\addplot[blue,line width=1.2pt,domain=0:1.05,samples=50]{2.05*(1-exp(-3.0*x))};
+\draw[dashed,blue!70] (axis cs:0,2.05) -- (axis cs:1.05,2.05);
+\node[font=\sffamily\scriptsize,anchor=east] at (axis cs:1.04,2.18) {$\Gamma_\infty$};
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:0.55,0.65) {吸附趋于饱和};
+\end{axis}
+\begin{axis}[width=4.4cm,height=4.0cm,at={(10.0cm,2.25cm)},xlabel={$c$},ylabel={$c/\Gamma$},
+  xmin=0,xmax=1.1,ymin=0,ymax=1.2,xtick=\empty,ytick=\empty,title={$c/\Gamma$--$c$ 直线},title style={font=\sffamily\small}]
+\addplot[purple,line width=1.2pt,domain=0.08:1.01,samples=2]{0.5+0.48*x};
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:0.35,0.95) {斜率 $=1/\Gamma_\infty$};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.8cm,align=left,inner sep=2.2mm,font=\sffamily\footnotesize] at (6.8,-0.15) {\textbf{Gibbs 吸附方程}：$\Gamma=-\dfrac{c}{RT}\dfrac{d\sigma}{dc}$，其中 $\Gamma$ 为表面吸附量（mol\,m$^{-2}$），$c$ 为稀溶液浓度，$R=8.314$ J\,mol$^{-1}$\,K$^{-1}$，$T$ 为热力学温度。\\[2pt] \textbf{分子截面积}：$S_B=\dfrac{1}{L\Gamma_\infty}$，其中 $L$ 为 Avogadro 常数（$6.022\times10^{23}$ mol$^{-1}$）。\\[2pt] \textbf{数据处理}：在 $\sigma$--$c$ 曲线上取指定浓度点的切线，得到 $d\sigma/dc$，代入 Gibbs 方程求 $\Gamma$；再以 $c/\Gamma$ 对 $c$ 作图，由直线斜率求 $\Gamma_\infty$，最后求 $S_B$。};
+\node[rounded corners=2mm,draw=amber!50,fill=amber!5,text width=13.8cm,align=center,inner sep=1.8mm,font=\sffamily\footnotesize] at (6.8,-1.85) {\textbf{术语}：surface tension 表面张力；surface adsorption 表面吸附；adsorption capacity 吸附量；cross-sectional area 截面积；dilute solution 稀溶液；tangent line 切线。};
+\end{tikzpicture}

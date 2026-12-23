@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  row/.style={rounded corners=1.4mm,draw=#1!60,fill=#1!5,line width=0.6pt,align=left,minimum width=2.0cm,minimum height=1.05cm,inner sep=1.6mm},
+  t/.style={font=\sffamily\bfseries,align=center}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[t] at (-5.55,3.15) {英语成分};
+\node[t] at (-2.75,3.15) {常见转换};
+\node[t] at (2.9,3.15) {例证与提示};
+\foreach \y/\c/\a/\b/\d in {
+ 2.35/teal/主语/宾语或谓语/Water can be shown as containing admixtures. $\rightarrow$ 可以证明水含有杂质。,
+ 1.20/blue/谓语/主语或宾语/The past decades have been characterized by expansion. $\rightarrow$ 过去数十年的特征是扩张。,
+ 0.05/purple/宾语/主语或谓语/TNT has high explosive power. $\rightarrow$ TNT 的爆炸力很大。,
+ -1.10/amber/表语/主语、谓语或定语/Few instruments are valuable. $\rightarrow$ 贵重的仪器不多。,
+ -2.25/red/定语/主语或谓语/Many factors enter into equipment reliability. $\rightarrow$ 涉及设备可靠性的因素很多。,
+ -3.40/teal/状语/主语或补语/When oxides of nitrogen are absorbed in water $\rightarrow$ 当水吸收氮氧化物时发生反应。}
+{
+ \node[row=\c] at (-5.55,\y) {\textbf{\a}};
+ \draw[->,thick,\c!75] (-4.35,\y) -- (-3.85,\y);
+ \node[row=\c,minimum width=2.3cm] at (-2.75,\y) {\textbf{\b}};
+ \node[rounded corners=1.4mm,draw=black!15,fill=white,align=left,text width=7.5cm,inner sep=1.8mm,minimum height=1.0cm,font=\sffamily\footnotesize] at (2.9,\y) {\d};
+}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.4cm,align=center,inner sep=2.0mm] at (0,-4.65) {\textbf{操作顺序}：先找英语主谓宾，再确定汉语话题与谓语，最后把剩余成分放入定语或状语位置。};
+\end{tikzpicture}

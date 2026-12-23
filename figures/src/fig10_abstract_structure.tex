@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  layer/.style={rounded corners=1.5mm,draw=#1!65,fill=#1!9,line width=0.8pt,align=center,inner sep=2mm},
+  note/.style={rounded corners=1.8mm,draw=#1!50,fill=#1!4,line width=0.6pt,align=left,text width=4.85cm,inner sep=2.2mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[layer=teal,text width=6.4cm,minimum height=1.0cm] (a) at (-3.55,3.2) {\textbf{研究背景与意义}\\ 一句说明问题的重要性};
+\node[layer=blue,text width=6.4cm,minimum height=1.0cm] (b) at (-3.55,1.95) {\textbf{研究目的}\\ To investigate / elucidate / determine...};
+\node[layer=purple,text width=6.4cm,minimum height=1.1cm] (c) at (-3.55,0.65) {\textbf{研究方法}\\ ... was carried out with / by using...};
+\node[layer=amber,text width=6.4cm,minimum height=1.1cm] (d) at (-3.55,-0.7) {\textbf{主要结果}\\ It was found / shown / observed that...};
+\node[layer=teal,text width=6.4cm,minimum height=1.0cm] (e) at (-3.55,-2.0) {\textbf{结论与意义}\\ These results suggest / indicate that...};
+\node[layer=red,text width=6.4cm,minimum height=0.85cm] (f) at (-3.55,-3.12) {\textbf{关键词}\\ 3--10 个，覆盖主题、方法、对象};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f}{\draw[->,thick,black!35] (\u) -- (\v);}
+\node[note=teal] at (3.75,3.0) {\textbf{内容要求}\\[1pt] 包含目的、方法、结果、结论；突出创新点与关键数据；不写评价性空话。};
+\node[note=blue] at (3.75,1.25) {\textbf{语言要求}\\[1pt] 句子简短；使用潜在读者熟悉的词；用逻辑连接词标明层次；一般不用第一人称。};
+\node[note=purple] at (3.75,-0.45) {\textbf{独立性要求}\\[1pt] 可脱离全文阅读；尽量避免引用文献、图表和缩写；必要时在首次出现处给出全称。};
+\node[note=amber] at (3.75,-2.1) {\textbf{检索友好}\\[1pt] 避免特殊符号、结构式和复杂角标；关键词与标题、摘要保持术语一致。};
+\node[note=red] at (3.75,-3.4) {\textbf{时态提示}\\[1pt] 背景用现在时；目的用不定式；方法与结果用过去时；结论用现在时。};
+\end{tikzpicture}

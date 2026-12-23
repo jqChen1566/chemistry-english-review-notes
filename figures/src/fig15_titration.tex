@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  step/.style={rounded corners=1.6mm,draw=#1!60,fill=#1!6,line width=0.6pt,align=center,text width=2.6cm,minimum height=0.95cm,inner sep=1.5mm},
+  arr/.style={->,thick,black!40}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+% burette
+\draw[rounded corners=1mm,draw=black!55,fill=blue!6,line width=0.8pt] (-5.95,3.25) rectangle (-5.35,1.25);
+\draw[rounded corners=1mm,draw=black!55,fill=blue!6,line width=0.8pt] (-6.0,4.0) rectangle (-5.3,3.25);
+\draw[line width=1.2pt,black!65] (-5.65,1.25) -- (-5.65,0.85);
+\fill[blue!70] (-5.95,1.55) rectangle (-5.35,3.0);
+\node[align=center,font=\sffamily\scriptsize] at (-5.65,4.35) {burette 滴定管\\ titrant 滴定剂};
+\draw[rounded corners=1mm,draw=black!45,line width=0.8pt] (-6.25,0.1) -- (-5.05,0.1) -- (-5.35,-0.85) -- (-5.95,-0.85) -- cycle;
+\fill[amber!20] (-5.95,-0.65) -- (-5.35,-0.65) -- (-5.2,-0.15) -- (-6.1,-0.15) -- cycle;
+\draw[line width=1pt,black!45] (-5.65,0.92) -- (-5.65,0.2);
+\node[align=center,font=\sffamily\scriptsize] at (-5.65,-1.25) {conical flask 锥形瓶\\ analyte 待测物};
+\node[rounded corners=1.6mm,draw=teal!55,fill=teal!5,text width=3.0cm,align=center,inner sep=1.6mm] at (-5.65,-2.35) {\textbf{终点判断}\\ 指示剂颜色变化\\ 或电导率/电位突变};
+% flow
+\node[step=teal] (s1) at (-1.2,3.05) {基准物质\\ primary standard};
+\node[step=blue] (s2) at (1.9,3.05) {准确称量\\ accurately weigh};
+\node[step=purple] (s3) at (4.95,3.05) {溶解并定容\\ dissolve \& dilute};
+\node[step=amber] (s4) at (4.95,1.65) {标准溶液\\ standard solution};
+\node[step=teal] (s5) at (1.9,1.65) {滴定\\ titration};
+\node[step=blue] (s6) at (-1.2,1.65) {计量点计算\\ stoichiometric point};
+\draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4); \draw[arr] (s4) -- (s5); \draw[arr] (s5) -- (s6);
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=7.55cm,align=left,inner sep=2.2mm] at (2.15,0.1) {\textbf{核心关系}\\[2pt] $n = cV$ \qquad $m = nM$ \qquad $w = \dfrac{m}{m_{\text{sample}}}\times 100\%$\\[2pt] 当质量以 g 计、物质的量以 mol 计时，$M$ 的单位为 g/mol；当质量以 mg 计、物质的量以 mmol 计时，数值相同，单位为 mg/mmol。\\[2pt] \textbf{有效数字}：称量质量、移液管体积与滴定体积决定最终结果的有效数字；终点误差约为半滴至一滴。};
+\node[rounded corners=2mm,draw=red!45,fill=red!4,text width=13.3cm,align=center,inner sep=1.9mm,font=\sffamily\footnotesize] at (0,-2.1) {\textbf{易错点}：基准物质必须高纯、组成确定、性质稳定；标准溶液需标定；滴定管读数读取弯月面下缘；近终点时半滴操作，避免过量。};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\begin{axis}[width=6.25cm,height=4.2cm,at={(0cm,1.9cm)},xlabel={换热长度},ylabel={温度 $T$},
+  xmin=0,xmax=6,ymin=0,ymax=7,title={并流（co-current）},title style={font=\sffamily\small},
+  xtick=\empty,ytick=\empty,grid=major,grid style={black!8}]
+\addplot[red,line width=1.2pt,domain=0:5.2,samples=2]{6.4-0.55*x};
+\node[font=\sffamily\scriptsize,text=red!75,anchor=west] at (axis cs:0.15,6.45) {热流体};
+\addplot[blue,line width=1.2pt,domain=0:5.2,samples=2]{1.1+0.82*x};
+\node[font=\sffamily\scriptsize,text=blue!75,anchor=west] at (axis cs:0.15,1.15) {冷流体};
+\draw[<->,thick,black!40] (axis cs:4.8,3.75) -- (axis cs:4.8,4.1);
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:5.0,3.9) {$\Delta T$ 较小};
+\end{axis}
+\begin{axis}[width=6.25cm,height=4.2cm,at={(7.1cm,1.9cm)},xlabel={换热长度},ylabel={温度 $T$},
+  xmin=0,xmax=6,ymin=0,ymax=7,title={逆流（countercurrent）},title style={font=\sffamily\small},
+  xtick=\empty,ytick=\empty,grid=major,grid style={black!8}]
+\addplot[red,line width=1.2pt,domain=0:5.2,samples=2]{6.4-0.55*x};
+\node[font=\sffamily\scriptsize,text=red!75,anchor=west] at (axis cs:0.15,6.45) {热流体};
+\addplot[blue,line width=1.2pt,domain=0:5.2,samples=2]{4.65-0.68*x};
+\node[font=\sffamily\scriptsize,text=blue!75,anchor=west] at (axis cs:0.15,4.7) {冷流体};
+\draw[<->,thick,black!40] (axis cs:2.3,4.2) -- (axis cs:2.3,4.9);
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:2.45,4.55) {$\Delta T$ 较稳定};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=14.0cm,align=center,inner sep=2.0mm,font=\sffamily\footnotesize] at (7.0,-0.35) {\textbf{传热方式}：conduction 传导（固体中振动能逐层传递）；convection 对流（流体流动携带热量）；radiation 辐射（电磁波传递能量）。\\[1pt] \textbf{传热推动力}：平均温差 $\Delta T_m$；逆流布置的推动力更均匀，相同面积可传递更多热量。};
+\end{tikzpicture}

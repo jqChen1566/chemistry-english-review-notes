@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\begin{axis}[width=8.2cm,height=5.3cm,at={(0cm,2.4cm)},xlabel={干基含水量 $X$},ylabel={干燥速率 $R$},
+  xmin=0,xmax=1.55,ymin=0,ymax=2.1,x dir=reverse,
+  title={干燥速率曲线},title style={font=\sffamily\small},
+  grid=major,grid style={black!9},tick label style={font=\scriptsize}]
+\addplot[teal,line width=1.3pt,domain=0.45:1.45,samples=2]{1.65};
+\addplot[blue,line width=1.3pt,domain=0.18:0.45,samples=2]{1.65-2.2*(x-0.45)};
+\addplot[purple,line width=1.3pt,domain=0.05:0.18,samples=30]{1.0*((x-0.05)/0.13)^0.72};
+\draw[dashed,red!65] (axis cs:0.45,0) -- (axis cs:0.45,1.65);
+\draw[dashed,amber!75] (axis cs:0.05,0) -- (axis cs:0.05,0.02);
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:1.05,1.95) {恒速干燥阶段\\ 表面水分充足};
+\node[font=\sffamily\scriptsize,align=center,text=blue!75] at (axis cs:0.32,2.02) {第一降速阶段};
+\node[font=\sffamily\scriptsize,align=center,text=purple!80] at (axis cs:0.10,1.05) {第二降速};
+\node[font=\sffamily\scriptsize,align=center,text=red!75] at (axis cs:0.45,1.98) {$X_c$};
+\node[font=\sffamily\scriptsize,align=center,text=amber!80] at (axis cs:0.05,0.28) {$X^*$};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=5.1cm,align=left,inner sep=2.2mm,font=\sffamily\footnotesize] at (10.35,3.85) {\textbf{三个特征含水量}\\[2pt] 临界含水量 $X_c$：恒速段结束、降速段开始。\\ 平衡含水量 $X^*$：与干燥介质达到平衡，干燥速率降为零。\\ 自由含水量：$X-X^*$。\\[2pt] \textbf{影响因素}\\ 空气温度、湿度、流速、物料厚度与内部扩散阻力。};
+\node[rounded corners=2mm,draw=teal!45,fill=teal!4,text width=5.1cm,align=left,inner sep=2.2mm,font=\sffamily\footnotesize] at (10.35,1.1) {\textbf{英文表达}\\ drying 干燥\\ evaporation 蒸发\\ filtration 过滤\\ crystallisation 结晶\\ moisture content 含水量\\ humidity 湿度\\ diffusion 扩散\\ constant-rate period 恒速阶段\\ falling-rate period 降速阶段};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=14.0cm,align=center,inner sep=1.8mm,font=\sffamily\footnotesize] at (7.0,-0.25) {\textit{To calculate the rate of drying under these conditions, the relationships for diffusion of a vapor from a liquid surface into a gas may be used.}\\ 为了计算这些条件下的干燥速率，可使用蒸气从液面扩散进入气体的关系式。};
+\end{tikzpicture}

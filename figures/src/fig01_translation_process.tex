@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  stage/.style={rounded corners=2mm,draw=#1!70,fill=#1!8,line width=0.9pt,align=center,text width=3.7cm,minimum height=2.9cm,inner sep=2.5mm},
+  num/.style={circle,fill=#1,text=white,font=\sffamily\bfseries,inner sep=1.2pt,minimum size=6.5mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\node[stage=teal] (a) at (-4.9,0) {\textbf{理解}\\[3pt] 通读全文，把握大意\\ 分析语法与句子关系\\ 结合常识与上下文判断逻辑\\[2pt] \footnotesize 代词指代 · 先行词 · 否定范围};
+\node[stage=blue] (b) at (0,0) {\textbf{表达}\\[3pt] 用规范汉语转述原意\\ 保持概念与逻辑严密\\ 按汉语习惯重组句子\\[2pt] \footnotesize 避免逐词死译与欧化句};
+\node[stage=purple] (c) at (4.9,0) {\textbf{校对}\\[3pt] 核对是否准确转述原文\\ 检查术语与数据一致\\ 检查通顺与规范\\[2pt] \footnotesize 回读原文，排除增删与误译};
+\node[num=teal] at (-6.0,1.75) {1};
+\node[num=blue] at (-1.1,1.75) {2};
+\node[num=purple] at (3.8,1.75) {3};
+\draw[->,line width=1.1pt,teal!75] (a) -- (b);
+\draw[->,line width=1.1pt,blue!75] (b) -- (c);
+\draw[->,line width=0.9pt,dashed,purple!70] (c.south) -- ++(0,-0.9) -| (a.south) node[pos=0.25,below,font=\sffamily\footnotesize] {发现理解或表达问题则回到前一阶段};
+\end{tikzpicture}

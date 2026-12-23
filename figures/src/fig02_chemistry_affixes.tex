@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  s/.style={rounded corners=1.8mm,draw=#1!70,fill=#1!7,line width=0.7pt,align=center,minimum width=1.95cm,minimum height=1.1cm,inner sep=1.5mm},
+  a/.style={->,line width=1pt,black!45}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{red}{HTML}{B91C1C}
+\node[s=teal] (a1) at (-6.0,1.9) {\textbf{-ane}\\ 烷烃\\ methane};
+\node[s=teal] (a2) at (-4.0,1.9) {\textbf{-ene}\\ 烯烃\\ ethene};
+\node[s=teal] (a3) at (-2.0,1.9) {\textbf{-yne}\\ 炔烃\\ ethyne};
+\node[s=blue] (a4) at (0,1.9) {\textbf{-ol}\\ 醇\\ ethanol};
+\node[s=blue] (a5) at (2.0,1.9) {\textbf{-al}\\ 醛\\ ethanal};
+\node[s=blue] (a6) at (4.0,1.9) {\textbf{-one}\\ 酮\\ propanone};
+\node[s=amber] (a7) at (6.0,1.9) {\textbf{-oic acid}\\ 羧酸\\ acetic acid};
+\foreach \u/\v in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6,a6/a7}{\draw[a] (\u) -- (\v);}
+\node[s=purple] (b1) at (-5.0,-0.4) {\textbf{-yl}\\ 烃基\\ methyl};
+\node[s=purple] (b2) at (-1.6,-0.4) {\textbf{-ide}\\ 二元化合物\\ oxide, chloride};
+\node[s=purple] (b3) at (1.8,-0.4) {\textbf{-ate / -ite}\\ 含氧酸盐\\ sulfate, sulfite};
+\node[s=red] (b4) at (5.0,-0.4) {\textbf{-amine / -ine}\\ 胺\\ methylamine, aniline};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.4cm,align=center,inner sep=2.2mm] at (0,-1.85) {\textbf{读词顺序}：先认词尾判断类别，再看前缀判断碳数、取代基与价态，最后结合上下文确定具体物质。};
+\node[rounded corners=2mm,draw=red!45,fill=red!4,text width=13.4cm,align=center,inner sep=2.2mm] at (0,-2.85) {\textbf{易混提示}：-ide 可表示二元化合物（oxide），也可表示酰胺（acetamide）；-ate 可表示含氧酸盐（sulfate），也可表示酯（methyl acetate）。};
+\end{tikzpicture}

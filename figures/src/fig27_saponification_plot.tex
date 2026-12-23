@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\begin{axis}[width=7.6cm,height=4.6cm,at={(0cm,2.25cm)},xlabel={$t$ / min},ylabel={$\dfrac{G_0-G_t}{G_t-G_\infty}$},
+  xmin=0,xmax=55,ymin=0,ymax=0.62,xtick={0,10,20,30,40,50},ytick={0,0.2,0.4,0.6},
+  title={二级反应电导线性化作图},title style={font=\sffamily\small},grid=major,grid style={black!8}]
+\addplot[teal,line width=1.3pt,domain=0:52,samples=2]{0.010*x};
+\addplot[only marks,mark=*,mark size=1.6pt,teal] coordinates {(2,0.02) (6,0.065) (10,0.098) (16,0.162) (22,0.215) (30,0.30) (38,0.375) (46,0.46)};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:10,0.42) {斜率 $=ck$};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:10,0.34) {$k=\dfrac{\text{斜率}}{c}$};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:10,0.26) {$c=0.010$ mol\,L$^{-1}$};
+\end{axis}
+\node[rounded corners=2mm,draw=blue!55,fill=blue!5,text width=6.0cm,align=left,inner sep=2.2mm] at (10.75,4.05) {\textbf{反应与速率方程}\\[2pt] CH$_3$COOC$_2$H$_5$ + NaOH $\rightarrow$ CH$_3$COONa + C$_2$H$_5$OH\\[2pt] 等初始浓度 $c$：\\[2pt] $\dfrac{dx}{dt}=k(c-x)^2$\\[2pt] 积分：$kt=\dfrac{x}{c(c-x)}$};
+\node[rounded corners=2mm,draw=purple!55,fill=purple!5,text width=6.0cm,align=left,inner sep=2.2mm] at (10.75,1.15) {\textbf{电导线性化}\\[2pt] $x=\beta(G_0-G_t)$\\ $c=\beta(G_0-G_\infty)$\\[2pt] $ckt=\dfrac{G_0-G_t}{G_t-G_\infty}$\\[2pt] 以左式对 $t$ 作图得直线，斜率 $=ck$。};
+\node[rounded corners=2mm,draw=amber!50,fill=amber!5,text width=13.6cm,align=left,inner sep=2.0mm,font=\sffamily\footnotesize] at (6.85,-0.75) {\textbf{电导变化原因}：OH$^-$ 的摩尔电导率远大于 CH$_3$COO$^-$，反应进行时 OH$^-$ 被 CH$_3$COO$^-$ 取代，溶液电导 $G_t$ 随时间下降；$G_0$ 为初始 NaOH 电导，$G_\infty$ 为终态 CH$_3$COONa 电导。\\[1pt] \textbf{实验条件}：40 $\pm$ 0.1 $^\circ$C 恒温；NaOH 与乙酸乙酯等体积等浓度混合；每 2 min 读取一次，直至电导基本不变（约 45 min）。};
+\end{tikzpicture}

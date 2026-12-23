@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  box/.style={rounded corners=2mm,draw=#1!70,fill=#1!8,line width=0.8pt,align=center,inner sep=3mm},
+  head/.style={rounded corners=2mm,fill=#1,text=white,font=\sffamily\bfseries,align=center,inner sep=2mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[head=teal,minimum width=13.6cm] (top) at (0,4.4) {化学化工专业英语复习提纲：按六份 PPT 顺序推进};
+\node[box=teal,text width=3.0cm,minimum height=2.5cm] (a) at (-5.1,2.1) {\textbf{01 翻译方法}\\[2pt]第 1--10 章\\概论 · 构词法\\专业词汇与命名\\九类翻译技巧};
+\node[box=blue,text width=3.0cm,minimum height=2.5cm] (b) at (-1.7,2.1) {\textbf{02 文献阅读}\\[2pt]第 11--16 章\\Unit 1--6\\Lesson 1--57\\术语与长难句};
+\node[box=purple,text width=3.0cm,minimum height=2.5cm] (c) at (1.7,2.1) {\textbf{03 论文写作}\\[2pt]第 17 章\\英文摘要\\四要素结构\\句型库};
+\node[box=amber,text width=3.0cm,minimum height=2.5cm] (d) at (5.1,2.1) {\textbf{04 实验英语}\\[2pt]第 18--23 章\\六个实验\\原理 · 步骤\\数据 · 误差};
+\draw[->,teal!80,line width=1pt] (top.south) -- ++(0,-0.35) -| (a.north);
+\draw[->,teal!80,line width=1pt] (top.south) -- ++(0,-0.35) -| (b.north);
+\draw[->,purple!80,line width=1pt] (top.south) -- ++(0,-0.35) -| (c.north);
+\draw[->,amber!80,line width=1pt] (top.south) -- ++(0,-0.35) -| (d.north);
+\node[rounded corners=1.8mm,draw=teal!45,fill=teal!4,text width=13.2cm,align=center,inner sep=2.4mm] at (0,0.15) {\textbf{复习主线}：术语识读 $\rightarrow$ 构词与命名 $\rightarrow$ 句子拆解 $\rightarrow$ 语篇理解 $\rightarrow$ 摘要输出 $\rightarrow$ 实验报告表达};
+\node[rounded corners=1.8mm,draw=black!20,fill=black!3,text width=13.2cm,align=center,inner sep=2.2mm] at (0,-0.95) {\textbf{配套工具}：PPT 页码索引 \quad 术语总表 \quad 句型速查 \quad 公式清单 \quad 自测检查表};
+\end{tikzpicture}

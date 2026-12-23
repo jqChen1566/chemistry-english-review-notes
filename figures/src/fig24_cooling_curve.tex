@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{red}{HTML}{B91C1C}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{blue}{HTML}{1D4ED8}
+% 冷却曲线
+\begin{axis}[width=6.4cm,height=4.8cm,at={(0cm,2.15cm)},xlabel={时间 $t$},ylabel={温度 $T$},
+  xmin=0,xmax=10,ymin=0,ymax=10,xtick=\empty,ytick=\empty,title={冷却曲线（冷却曲线法）},title style={font=\sffamily\small},grid=major,grid style={black!7}]
+\addplot[teal,line width=1.3pt] coordinates {(0,9.2) (2.2,7.6)};
+\addplot[teal,line width=1.3pt] coordinates {(2.2,7.6) (3.8,6.3)};
+\addplot[teal,line width=1.3pt] coordinates {(3.8,6.3) (6.6,6.15)};
+\addplot[teal,line width=1.3pt] coordinates {(6.6,6.15) (8.4,2.3)};
+\node[font=\sffamily\scriptsize] at (axis cs:0.35,8.8) {a};
+\node[font=\sffamily\scriptsize] at (axis cs:2.2,8.1) {b};
+\node[font=\sffamily\scriptsize] at (axis cs:3.8,6.85) {c};
+\node[font=\sffamily\scriptsize] at (axis cs:6.6,6.7) {d};
+\node[font=\sffamily\scriptsize] at (axis cs:8.4,1.75) {e};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:0.1,7.35) {ab：无相变，降温快};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:2.5,4.95) {bc：开始析出固体，降温变慢};
+\node[font=\sffamily\scriptsize,anchor=west,text=red!75] at (axis cs:3.9,6.35) {cd：共晶凝固平台};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:6.7,2.7) {de：凝固完毕，快速降温};
+\end{axis}
+% Bi-Sn 相图示意
+\begin{axis}[width=7.3cm,height=4.8cm,at={(7.1cm,2.15cm)},xlabel={Sn 的质量分数 / \%},ylabel={温度 $T/^\circ$C},
+  xmin=0,xmax=100,ymin=100,ymax=300,xtick={0,20,40,60,80,100},ytick={100,150,200,250,300},title={Bi--Sn 二组分相图（示意）},title style={font=\sffamily\small},grid=major,grid style={black!7}]
+\addplot[blue,line width=1.3pt] coordinates {(0,271) (58,139) (100,232)};
+\addplot[blue,line width=1.0pt] coordinates {(0,139) (100,139)};
+\draw[dashed,red!70] (axis cs:58,139) -- (axis cs:58,300);
+\fill[red!80] (axis cs:58,139) circle (2pt);
+\node[font=\sffamily\scriptsize,anchor=south] at (axis cs:58,142) {共晶点};
+\node[font=\sffamily\scriptsize] at (axis cs:26,225) {L};
+\node[font=\sffamily\scriptsize] at (axis cs:14,165) {L + Bi};
+\node[font=\sffamily\scriptsize] at (axis cs:83,175) {L + Sn};
+\node[font=\sffamily\scriptsize] at (axis cs:50,119) {Bi + Sn};
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:0,285) {Bi\\ 271};
+\node[font=\sffamily\scriptsize,align=center] at (axis cs:100,218) {Sn\\ 232};
+\end{axis}
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.6cm,align=left,inner sep=2mm,font=\sffamily\footnotesize] at (6.95,-0.55) {\textbf{样品}：3 号 60\% Sn + 40\% Bi；4 号 42\% Sn + 58\% Bi。\quad \textbf{判读}：平台温度对应共晶温度；转折点 b 对应液相线温度；由一系列组成不同的冷却曲线可拼出相图。\\[1pt] \textbf{相律}：$F=C-P+1$（恒压条件）；二组分体系 $F=3-P$。};
+\end{tikzpicture}

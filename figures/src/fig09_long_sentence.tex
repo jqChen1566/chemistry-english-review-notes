@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  step/.style={rounded corners=1.8mm,draw=#1!65,fill=#1!6,line width=0.7pt,align=center,text width=2.05cm,minimum height=1.05cm,inner sep=1.5mm},
+  b/.style={rounded corners=1.8mm,draw=#1!65,fill=#1!6,line width=0.7pt,align=left,text width=4.1cm,minimum height=2.1cm,inner sep=2mm}]
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{blue}{HTML}{1D4ED8}
+\definecolor{purple}{HTML}{6D28D9}
+\definecolor{amber}{HTML}{B45309}
+\node[step=teal] (s1) at (-6.1,2.45) {1 通读全句\\判断简单句/并列句/复合句};
+\node[step=blue] (s2) at (-3.6,2.45) {2 找出主干\\主、谓、宾、表};
+\node[step=purple] (s3) at (-1.1,2.45) {3 切分修饰\\定语、状语、从句};
+\node[step=amber] (s4) at (1.4,2.45) {4 判断逻辑\\因果、条件、转折、时间};
+\node[step=teal] (s5) at (3.9,2.45) {5 选择译法\\顺译/倒译/分译};
+\node[step=blue] (s6) at (6.4,2.45) {6 重读校对\\短句化与术语统一};
+\foreach \u/\v in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6}{\draw[->,thick,black!40] (\u) -- (\v);}
+\node[b=teal] at (-4.0,-0.6) {\textbf{顺译法}\\[2pt] 原文叙述层次与汉语一致时按顺序译出。\\[2pt] \footnotesize 适合并列成分多、逻辑顺序清楚的句子。};
+\node[b=blue] at (0,-0.6) {\textbf{倒译法（变序译法）}\\[2pt] 英语主句在前、长状语或长定语在后时，汉语可先译修饰成分。\\[2pt] \footnotesize 适合原因、条件、让步状语从句。};
+\node[b=purple] at (4.0,-0.6) {\textbf{分译法}\\[2pt] 主句与从句、短语关系松散时拆成若干短句，用“这、其、因此”衔接。\\[2pt] \footnotesize 适合长定语从句与同位语结构。};
+\node[rounded corners=2mm,draw=black!22,fill=black!3,text width=13.4cm,align=center,inner sep=1.8mm] at (0,-2.45) {\textbf{核心原则}：先把英语长句拆成有独立意义的意群，再按汉语逻辑重新排序，避免逐词照搬原句结构。};
+\end{tikzpicture}
